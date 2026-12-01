@@ -42,9 +42,22 @@ var admin = new DemoUser
 };
 
 admin.PasswordHash = passwordHasher.HashPassword(
-    admin, "Admin@12345");
+    admin, "admin123");
 
 users.TryAdd(admin.Username, admin);
+
+// Demo employee
+var demoEmployee = new DemoUser
+{
+    FullName = "Demo Employee",
+    Username = "employee",
+    Role = "Employee"
+};
+
+demoEmployee.PasswordHash = passwordHasher.HashPassword(
+    demoEmployee, "employee123");
+
+users.TryAdd(demoEmployee.Username, demoEmployee);
 
 // Static files and authentication
 app.UseDefaultFiles();
